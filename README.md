@@ -5,8 +5,7 @@ A smart Python post-processing script for **Orca Slicer**, designed specifically
 This script dynamically generates a stepped heating ramp for the printer bed *before* the main start macro executes. It reads the current bed temperature directly from the printer, preventing massive power spikes (saving your UPS from overload) and automatically skipping unnecessary heating steps if the bed is already warm from a previous print.
 
 > ⚠️ **Important Note on UPS Compatibility:** 
-> This script is specifically designed for UPS systems that signal an overload with an audible alarm (beeping) but do not immediately cut power. It has **not** been tested with UPS units that instantly disconnect the power supply upon overload. However, using very small ramp increments (e.g., `RAMP_STEP=5` or lower) might successfully prevent power cuts on those stricter UPS models.
->
+> This script is designed to prevent UPS overload by breaking the heating process into smaller steps. Recent tests show that using small increments (e.g., `RAMP_STEP=5`) significantly reduces the continuous time the heater stays at 100% power. This makes the script **highly effective even on strict UPS models that instantly cut power on overload**, not just those that only emit an audible alarm.
 > 
 ## ✨ Features
 - **Dynamic Stepping**: Automatically calculates heating steps based on your desired temperature increment (e.g., every 10°C).
@@ -55,7 +54,7 @@ In your Printer's **Machine G-code** (Start G-code), add the `RAMP_STEP` variabl
 You can control the heating behavior by changing the number in the `; RAMP_STEP=X` comment in your Start G-code:
 
 - `; RAMP_STEP=10` (Recommended): Heats the bed in 10°C increments. Best balance between UPS protection and speed.
-- `; RAMP_STEP=5`: Finer 5°C increments. Ideal for very sensitive UPS systems or high-temp materials.
+- `; RAMP_STEP=5`: Finer 5°C increments. **Highly recommended for strict UPS models** (those that cut power on overload). By reducing the continuous time at max power, it prevents the UPS from triggering its protection.
 - `; RAMP_STEP=0`: **Bypass mode**. Disables the ramp and heats directly to the target temperature (useful for low-temp PLA or when UPS load is not a concern).
 
 ## 🙏 Credits & Acknowledgments
