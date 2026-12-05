@@ -4,7 +4,8 @@ A smart Python post-processing script for **Orca Slicer**, designed specifically
 
 This script dynamically generates a stepped heating ramp for the printer bed *before* the main start macro executes. It reads the current bed temperature directly from the printer, preventing massive power spikes (saving your UPS from overload) and automatically skipping unnecessary heating steps if the bed is already warm from a previous print.
 
-> ⚠️ **Important Note on UPS Compatibility:** 
+> ⚠️ **Important Note on UPS Compatibility:**
+>  
 This script is designed to prevent UPS overload by breaking the heating process into smaller steps. Recent tests show that using small increments (e.g., `RAMP_STEP=5`) significantly reduces the continuous time the heater stays at 100% power. This makes the script **highly effective even on strict UPS models that instantly cut power on overload**, not just those that only emit an audible alarm.
 > 
 ## ✨ Features
